@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result Management</title>
+    <style>
+        h1{
+            margin-left: 400px;
+        }
+        input{
+            font-family: cursive;
+            font-size: xx-large;
+            text-align: center;
+            margin-left: 365px;
+        }
+        button{
+            
+            padding-right: 98px 20px;
+            margin-left: 550px;
+            
+        }
+        div{
+            margin-left: 490px;
+            font-size: x-large;
+          
+          width: 205px;
+          height: 102px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Student Result Management</h1>
+
+    <input type="text" id="name" placeholder="Student Name">
+
+    <br><br>
+
+    <input type="number" id="html" placeholder="HTML Marks">
+   
+
+    <br><br>
+
+    <input type="number" id="css" placeholder="CSS Marks">
+
+    <br><br>
+
+    <input type="number" id="javascript" placeholder="JavaScript Marks">
+
+    <br><br>
+
+    <input type="number" id="python" placeholder="Python Marks">
+
+    <br><br>
+
+    <button onclick="generateResult()">Generate Result</button>
+
+    <br><br>
+
+    
+
+    <div id="result"></div>
+
+</body>
+    <script>
+        
+
+function generateResult() {
+
+    // STUDENT NAME
+    let name = document.getElementById("name").value;
+
+
+    // SUBJECT MARKS
+    let htmlMarks = Number(document.getElementById("html").value);
+
+    let cssMarks = Number(document.getElementById("css").value);
+
+    let jsMarks = Number(document.getElementById("javascript").value);
+
+    let pythonMarks = Number(document.getElementById("python").value);
+
+   
+    
+    // TOTAL MARKS
+    let total = htmlMarks + cssMarks + jsMarks + pythonMarks;
+
+
+    // PERCENTAGE
+    let percentage = (total / 400) * 100;
+
+
+    // GRADE
+    let grade;
+
+    if (percentage >= 80) {
+
+        grade = "A";
+
+    }
+    else if (percentage >= 60) {
+
+        grade = "B";
+
+    }
+    else if (percentage >= 40) {
+
+        grade = "C";
+
+    }
+    else if (percentage >= 35) {
+
+        grade = "D";
+
+    }
+    else {
+
+        grade = "Fail";
+
+    }
+
+
+    // PASS / FAIL
+    let result;
+
+    if (htmlMarks >= 35 &&
+        cssMarks >= 35 &&
+        jsMarks >= 35 &&
+        pythonMarks >= 35) {
+
+        result = "Pass";
+
+    }
+    else {
+
+        result = "Fail";
+
+    }
+
+
+    // DISPLAY RESULT
+    //  document.getElementById("result").innerHTML =
+        // "Name: " + name + "<br><br>" +
+        // "Total: " + total + "/400<br><br>" +
+        // "Percentage: " + percentage + "%<br><br>" +
+        // "Grade: " + grade + "<br><br>" +
+        // "Result: " + result;
+
+       document.getElementById("result").innerHTML = "Name: " + name;
+
+      document.getElementById("result").innerHTML += "Total: " + total;
+
+      document.getElementById("result").innerHTML += "<br>Percentage: " + percentage + "%";
+
+      document.getElementById("result").innerHTML += "<br>Grade: " + grade;
+
+      document.getElementById("result").innerHTML += "<br>Result: " + result;
+
+    //   alert("Result Generated Successfully")
+
+}
+
+
+    </script>
+</html>

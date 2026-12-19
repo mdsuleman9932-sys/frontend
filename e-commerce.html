@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FashionHub - Fashion Store</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        /* HEADER */
+        header {
+            background-color: white;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: black;
+            margin: 0 12px;
+        }
+
+        nav a:hover {
+            color: red;
+        }
+
+        /* HERO */
+        .hero {
+            background-color: #e8d8d8;
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .hero button {
+            padding: 12px 25px;
+            background-color: black;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .hero button:hover {
+            background-color: red;
+        }
+
+        /* COMMON SECTION */
+        section {
+            padding: 40px 50px;
+        }
+
+        section h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        /* CATEGORIES */
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .category {
+            background-color: white;
+            padding: 25px 45px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px gray;
+            cursor: pointer;
+        }
+
+        .category:hover {
+            transform: translateY(-5px);
+        }
+
+        /* PRODUCTS */
+        .products {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            width: 220px;
+            background-color: white;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px gray;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .card h3 {
+            margin: 10px 0;
+        }
+
+        .price {
+            font-weight: bold;
+            font-size: 18px;
+            margin: 8px 0;
+        }
+
+        .old-price {
+            color: gray;
+            text-decoration: line-through;
+            font-size: 13px;
+        }
+
+        .card button {
+            width: 100%;
+            padding: 10px;
+            background-color: black;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .card button:hover {
+            background-color: red;
+        }
+
+        /* OFFER */
+        .offer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .offer h2 {
+            margin-bottom: 10px;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #111;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 700px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 5px;
+            }
+
+            .categories {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            section {
+                padding: 30px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+
+        <div class="logo">
+            FashionHub
+        </div>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Men</a>
+            <a href="#">Women</a>
+            <a href="#">Kids</a>
+            <a href="#">Offers</a>
+        </nav>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+
+        <h1>New Fashion Collection</h1>
+
+        <p>Discover the latest styles at amazing prices.</p>
+
+        <button>Shop Now</button>
+
+    </div>
+
+
+    <!-- CATEGORIES -->
+    <section>
+
+        <h2>Fashion Categories</h2>
+
+        <div class="categories">
+
+            <div class="category">Men</div>
+
+            <div class="category">Women</div>
+
+            <div class="category">Kids</div>
+
+            <div class="category">Accessories</div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURED PRODUCTS -->
+    <section>
+
+        <h2>Featured Products</h2>
+
+        <div class="products">
+
+            <!-- PRODUCT 1 -->
+            <div class="card">
+
+                <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=500&q=80"
+                alt="Women Top">
+
+                <h3>Women Floral Top</h3>
+
+                <p>⭐⭐⭐⭐☆</p>
+
+                <div class="price">
+                    ₹699
+                    <span class="old-price">₹999</span>
+                </div>
+
+                <button>Add to Cart</button>
+
+            </div>
+
+
+            <!-- PRODUCT 2 -->
+            <div class="card">
+
+                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=500&q=80"
+                alt="Men Shirt">
+
+                <h3>Men Casual Shirt</h3>
+
+                <p>⭐⭐⭐⭐☆</p>
+
+                <div class="price">
+                    ₹899
+                    <span class="old-price">₹1499</span>
+                </div>
+
+                <button>Add to Cart</button>
+
+            </div>
+
+
+            <!-- PRODUCT 3 -->
+            <div class="card">
+
+                <img src="https://images.unsplash.com/photo-1596870230751-ebdfce98ec42?auto=format&fit=crop&w=500&q=80"
+                alt="Girls Dress">
+
+                <h3>Girls Party Dress</h3>
+
+                <p>⭐⭐⭐⭐⭐</p>
+
+                <div class="price">
+                    ₹799
+                    <span class="old-price">₹999</span>
+                </div>
+
+                <button>Add to Cart</button>
+
+            </div>
+
+
+            <!-- PRODUCT 4 -->
+            <div class="card">
+
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80"
+                alt="Women Shoes">
+
+                <h3>Women Sneakers</h3>
+
+                <p>⭐⭐⭐⭐☆</p>
+
+                <div class="price">
+                    ₹1199
+                    <span class="old-price">₹1999</span>
+                </div>
+
+                <button>Add to Cart</button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- NEW ARRIVALS -->
+    <section>
+
+        <h2>New Arrivals</h2>
+
+        <div class="products">
+
+            <div class="card">
+
+                <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=500&q=80"
+                alt="Fashion Dress">
+
+                <h3>New Fashion Dress</h3>
+
+                <div class="price">₹999</div>
+
+                <button>Add to Cart</button>
+
+            </div>
+
+            <div class="card">
+
+                <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=500&q=80"
+                alt="Fashion Wear">
+
+                <h3>Trending Wear</h3>
+
+                <div class="price">₹1299</div>
+
+                <button>Add to Cart</button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- OFFER BANNER -->
+    <div class="offer">
+
+        <h2>🔥 Special Offer - Up to 50% OFF 🔥</h2>
+
+        <p>Shop now and get amazing discounts.</p>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h3>FashionHub</h3>
+
+        <br>
+
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy</a>
+
+        <p style="margin-top:20px;">
+            © 2026 FashionHub. All Rights Reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>

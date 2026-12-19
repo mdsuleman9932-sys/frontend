@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klassy Cafe</title>
+  <!-- <link rel="stylesheet" href="style4.css"> -->
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--white);
+      font-family: var(--body-font);
+    }
+    marquee{
+        width:1150px;
+        height:40px;
+        background-color:white;
+        font-size: 29px;
+        color: black;
+        font-weight: 600;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      color: black;
+      font-size: 18px;
+    }
+    span{
+        color: red;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--heading-font);
+      color: black;
+    }
+
+    p {
+      color: var(--muted);
+      line-height: 1.7;
+      color: white;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+      
+    }
+
+    .section {
+      padding: 85px 0;
+    }
+
+    .section-title {
+      margin: 8px 0 14px;
+      font-size: 50px;
+      line-height: 1.15;
+    }
+
+    .eyebrow {
+      color: var(--orange);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 13px 19px;
+      color: white;
+      background: var(--green);
+      font-size: 23px;
+      font-weight: 700;
+      border: 0;
+      cursor: pointer;
+    }
+
+    /* Header and navigation */
+    .top-bar {
+      padding: 9px 0;
+      color: white;
+      background: var(--green);
+      font-size: 12px;
+    }
+
+    .top-content {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .navigation {
+      padding: 18px 0;
+      background-color: rgb(211, 214, 184);
+      color: white;
+      
+    }
+
+    .nav-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      font-size: 50px;
+      font-weight:550;
+    }
+
+    .logo {
+      font: 50px  35px var(--heading-font);
+      color: black;
+    }
+    .logo2 {
+      font: 50px  55px var(--heading-font);
+      color: white;
+    }
+
+    
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--orange);
+    }
+
+    /* Hero banner */
+    .hero {
+      display: grid;
+      grid-template-columns: 38% 62%;
+      min-height: 485px;
+      background: var(--green);
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 50px max(30px, calc((100vw - 1120px) / 2));
+      padding-right: 35px;
+      color: white;
+      background-color: red;
+    }
+
+    .hero-copy .eyebrow {
+      color: yellowgreen;
+    }
+
+    .hero h1 {
+      margin: 15px 0;
+      font-size: clamp(46px, 5vw, 68px);
+      line-height: 1.05;
+    }
+
+    .hero-copy p {
+      max-width: 350px;
+      color: lightpink;
+    }
+
+    .hero-copy .button {
+      width: fit-content;
+      margin-top: 12px;
+      color: var(--text);
+      background: white;
+      color: black;
+    }
+
+    .hero-image {
+      min-height: 485px;
+    }
+
+    /* About section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .about-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .about-photos img {
+      height: 175px;
+    }
+
+    .about-photos img:first-child {
+      grid-column: 1 / -1;
+      height: 250px;
+    }
+
+    /* Menu cards */
+    .menu-section {
+      background: var(--cream);
+    }
+
+    .center-heading {
+      max-width: 600px;
+      margin: 0 auto 38px;
+      text-align: center;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .menu-card {
+      position: relative;
+      background: white;
+      box-shadow: 0 5px 22px #29291b0c;
+    }
+
+    .menu-card img {
+      height: 210px;
+    }
+
+    .menu-card-content {
+      padding: 17px;
+    }
+
+    .menu-card h3 {
+      margin: 0 0 7px;
+      font-size: 21px;
+    }
+
+    .menu-card p {
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .price {
+      position: absolute;
+      top: 0;
+      left: 0;
+      padding: 10px 13px;
+      color: white;
+      background: var(--orange);
+      font-weight: 700;
+    }
+
+    /* Chefs section */
+    .chef-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .chef-card {
+      padding: 10px 10px 18px;
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .chef-card img {
+      height: 300px;
+    }
+
+    .chef-card h3 {
+      margin: 15px 0 3px;
+      font-size: 21px;
+    }
+
+    .chef-card p {
+      margin: 0;
+      color: var(--orange);
+      font-size: 12px;
+    }
+
+    /* Contact section and reservation form */
+    .contact-section {
+      color: white;
+      background-color: black;
+    }
+
+    .contact-section p {
+      color: lightyellow;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .contact-section .section-title {
+      color: white;
+     
+    }
+
+    .contact-info {
+      margin-top: 25px;
+    }
+
+    .contact-info p {
+      margin: 8px 0;
+    }
+
+    .reservation-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 25px;
+      color: var(--text);
+      background: rgb(212, 129, 129);
+    }
+
+    .reservation-form h3 {
+      grid-column: 1 / -1;
+      margin: 0 0 5px;
+      font-size: 24px;
+    }
+
+    .reservation-form input,
+    .reservation-form select,
+    .reservation-form textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--line);
+      font: 13px var(--body-font);
+    }
+
+    .reservation-form textarea,
+    .reservation-form button {
+      grid-column: 1 / -1;
+    }
+
+    .reservation-form textarea {
+      min-height: 75px;
+    }
+
+    
+    .specials {
+      background: var(--cream);
+    }
+
+    .special-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 35px;
+    }
+
+    .special-tabs label {
+      display: block;
+      margin: 8px 0;
+      padding: 13px;
+      border: 1px solid var(--line);
+      background: white;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .special-tabs input {
+      position: absolute;
+      opacity: 0;
+    }
+
+    .special-items {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .special-item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 12px;
+      background: white;
+      
+    }
+
+    .special-item img {
+      width: 252px;
+      height: 182px;
+     padding-right: 12px;
+    }
+
+    .special-item h3 {
+      margin: 0 0 4px;
+      font-size: 17px;
+    }
+
+    .special-item p {
+      margin: 0;
+      font-size: 12px;
+    }
+
+    .special-item strong {
+      color: var(--orange);
+      font-size: 12px;
+    }
+
+    /* Show the menu that matches the selected tab */
+    #breakfast:checked ~ .special-layout .breakfast-items,
+    #lunch:checked ~ .special-layout .lunch-items,
+    #dinner:checked ~ .special-layout .dinner-items {
+      display: grid;
+      
+    }
+
+    #breakfast:checked ~ .special-layout label[for="breakfast"],
+    #lunch:checked ~ .special-layout label[for="lunch"],
+    #dinner:checked ~ .special-layout label[for="dinner"] {
+      color: white;
+      background: var(--green);
+     
+    }
+
+    /* Footer */
+    .footer {
+      padding: 27px 0;
+      color: white;
+      background:black;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      
+    }
+
+    .footer p {
+      margin: 0;
+      color: rgb(227, 217, 219);
+      font-size: 18px;
+    }
+
+    /* Layout adjustments for tablets and phones */
+    @media (max-width: 760px) {
+      .top-content {
+        justify-content: center;
+      }
+
+      .top-content span:last-child {
+        display: none;
+      }
+
+      .nav-content {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 13px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        padding: 45px 25px;
+      }
+
+      .hero-image {
+        min-height: 340px;
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-grid,
+      .chef-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .special-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .section {
+        padding: 60px 0;
+      }
+
+      .section-title {
+        font-size: 35px;
+      }
+
+      .menu-grid,
+      .chef-grid,
+      .special-items {
+        grid-template-columns: 1fr;
+      }
+
+      .reservation-form {
+        grid-template-columns: 1fr;
+        padding: 18px;
+      }
+
+      .reservation-form h3,
+      .reservation-form textarea,
+      .reservation-form button {
+        grid-column: 1;
+      }
+
+      .footer-row {
+        flex-direction: column;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+  <!-- Top contact strip -->
+  <div class="top-bar">
+    <div class="container top-content">
+     <marquee behavior="alternate"> welcome to klassy cafe</marquee>
+      
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navigation">
+    <div class="container nav-content">
+      <a class="logo" href="#home">Klassy<span>Cafe</span></a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#home"><span>Home</span></a>
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#chefs">Chefs</a>
+        <a href="#specials">Features</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Main banner -->
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow">The best experience</span>
+        <h1>Klassy<br>Cafe</h1>
+        <p>Freshly prepared food, delicious coffee, and a warm welcome every day.</p>
+        <a class="button" href="#contact">Make a reservation</a>
+      </div>
+
+      <img
+        class="hero-image"
+        src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=1400&q=85"
+        alt="Warm, inviting cafe interior">
+    </section>
+
+    <!-- About section -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div>
+          <span class="eyebrow">About us</span>
+          <h2 class="section-title">We leave a delicious memory for you</h2>
+          <p>Klassy Cafe is a friendly place for fresh food and good coffee. Our team prepares every dish with care and uses quality ingredients.</p>
+          <p>Visit us for breakfast, lunch, or a sweet treat with friends.</p>
+        </div>
+
+        <div class="about-photos">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80" alt="Coffee served at the cafe">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" alt="Freshly baked bread">
+          <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=600&q=80" alt="Cafe meal being prepared">
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu section -->
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="center-heading">
+          <span class="eyebrow">Our menu</span>
+          <h2 class="section-title">Our selection of food with quality taste</h2>
+        </div>
+
+        <div class="menu-grid">
+          <article class="menu-card">
+            <span class="price">$14</span>
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80" alt="Chocolate cake">
+            <div class="menu-card-content">
+              <h3>Chocolate Cake</h3>
+              <p>Rich chocolate cake made fresh today.</p>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <span class="price">$12</span>
+            <img src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=800&q=80" alt="Pancakes with fruit">
+            <div class="menu-card-content">
+              <h3>Klassy Pancakes</h3>
+              <p>Warm pancakes with berries and maple syrup.</p>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <span class="price">$10</span>
+            <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=800&q=80" alt="Fresh toast">
+            <div class="menu-card-content">
+              <h3>Fresh Fruit Toast</h3>
+              <p>Toasted bread with fruit and cream.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chefs section -->
+    <section class="section" id="chefs">
+      <div class="container">
+        <div class="center-heading">
+          <span class="eyebrow">Our chefs</span>
+          <h2 class="section-title">We offer the best ingredients for you</h2>
+        </div>
+
+        <div class="chef-grid">
+          <article class="chef-card">
+            <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=700&q=80" alt="Chef preparing food">
+            <h3>Randy Walker</h3>
+            <p>Pastry Chef</p>
+          </article>
+
+          <article class="chef-card">
+            <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=700&q=80" alt="Chef in the kitchen">
+            <h3>David Martin</h3>
+            <p>Kitchen Chef</p>
+          </article>
+
+          <article class="chef-card">
+            <img src="https://images.unsplash.com/photo-1581299894007-aaa50297cf16?auto=format&fit=crop&w=700&q=80" alt="Cafe chef">
+            <h3>Peter Perkson</h3>
+            <p>Breakfast Chef</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact and reservation section -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <span class="eyebrow">Contact us</span>
+          <h2 class="section-title">Make a reservation or walk in to our cafe</h2>
+          <p>We would love to welcome you. Call us or send a table request.</p>
+
+          <div class="contact-info">
+            <p>Phone: +1 (415) 555-0184</p>
+            <p>Email: hello@klassycafe.com</p>
+            <p>Address: 28 Garden Lane, San Francisco</p>
+          </div>
+        </div>
+
+        <!-- Form dikhane ke liye hai; bookings receive karne ke liye form service chahiye -->
+        <form class="reservation-form" action="#" method="get">
+          <h3>Table Reservation</h3>
+          <input type="text" name="name" placeholder="Your name" aria-label="Your name" required>
+          <input type="email" name="email" placeholder="Email address" aria-label="Email address" required>
+          <input type="tel" name="phone" placeholder="Phone number" aria-label="Phone number">
+
+          <select name="guests" aria-label="Number of guests">
+            <option>Number of guests</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4 or more</option>
+          </select>
+
+          <input type="date" name="date" aria-label="Reservation date">
+
+          <select name="time" aria-label="Reservation time">
+            <option>Choose a time</option>
+            <option>10:00 AM</option>
+            <option>1:00 PM</option>
+            <option>6:00 PM</option>
+          </select>
+
+          <button class="button" type="submit">Make a reservation</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Weekly specials: tabs are made with CSS only -->
+    <section class="section specials" id="specials">
+      <div class="container">
+        <div class="center-heading">
+          <span class="eyebrow">Klassy week</span>
+          <h2 class="section-title">This week's special meal offers</h2>
+        </div>
+
+        <input type="radio" name="special" id="breakfast" checked>
+        <input type="radio" name="special" id="lunch">
+        <input type="radio" name="special" id="dinner">
+
+        <div class="special-layout">
+          <div class="special-tabs">
+            <label for="breakfast">Breakfast</label>
+            <label for="lunch">Lunch</label>
+            <label for="dinner">Dinner</label>
+          </div>
+
+          <div class="special-items breakfast-items">
+            <article class="special-item">
+              <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=300&q=75" alt="Egg and toast breakfast">
+              <div><h3>Eggs & Toast</h3><p>Fresh and filling breakfast.</p><strong>$8.50</strong></div>
+            </article>
+            <article class="special-item">
+              <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=300&q=75" alt="Fruit and yogurt">
+              <div><h3>Fruit Yogurt Bowl</h3><p>Seasonal fruit and creamy yogurt.</p><strong>$7.50</strong></div>
+            </article>
+          </div>
+
+          <div class="special-items lunch-items">
+            <article class="special-item">
+              <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=300&q=75" alt="Fresh lunch salad">
+              <div><h3>Garden Salad</h3><p>Fresh greens and house dressing.</p><strong>$10.50</strong></div>
+            </article>
+            <article class="special-item">
+              <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=300&q=75" alt="Warm soup">
+              <div><h3>Soup of the Day</h3><p>Served with warm bread.</p><strong>$9.00</strong></div>
+            </article>
+          </div>
+
+          <div class="special-items dinner-items">
+            <article class="special-item">
+              <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=300&q=75" alt="Cafe dinner dish">
+              <div><h3>Roasted Veg Bowl</h3><p>Roasted vegetables and grains.</p><strong>$13.50</strong></div>
+            </article>
+            <article class="special-item">
+              <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=300&q=75" alt="Pasta dinner">
+              <div><h3>House Pasta</h3><p>Our daily pasta with fresh herbs.</p><strong>$15.00</strong></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-row">
+      <a class="logo2" href="#home">KlassyCafe</a>
+      <p>© Klassy Cafe. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
